@@ -21,6 +21,7 @@ repository = "https://github.com/ulquiorracode/ipatlas"
 [workspace.dependencies]
 ipatlas-core = { path = "core/ipatlas-core", version = "0.15.0" }
 
+silicon-kit = { path = "../silicon-kit-rs", version = "0.1.0", default-features = false, features = ["streaming", "crc32"] }
 odd-int = { git = "https://github.com/ulquiorracode/odd-int-rs.git", branch = "dev", default-features = false, features = ["zerocopy"] }
 narrow-ptr = { git = "https://github.com/ulquiorracode/narrow-ptr-rs.git", branch = "dev", default-features = false, features = ["odd-int"] }
 
