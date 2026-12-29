@@ -22,20 +22,23 @@ pub fn branchless_search_u32(slice: &[u32], target: u32) -> Option<usize> {
         let mid = base + half;
         // Inlined hardware prefetch for cacheline anticipation
         #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
-        if half >= 8 {
-            let next_quarter = base + (half >> 1);
+        {
+            let quarter = half >> 1;
+            // SAFETY: Hardware prefetch is purely advisory and ignores out-of-bounds hints.
             unsafe {
-                crate::reader::prefetch_read_l1(slice.as_ptr().add(next_quarter));
+                crate::reader::prefetch_read_l1(slice.as_ptr().add(base + quarter));
+                crate::reader::prefetch_read_l1(slice.as_ptr().add(mid + quarter));
             }
         }
 
-        // Branchless condition: compiled to `cmov` / conditional select
-        let cmp = slice[mid] <= target;
+        // SAFETY: Loop invariant guarantees `base + len <= slice.len()` and `half < len`, so `mid < slice.len()`.
+        let cmp = unsafe { *slice.get_unchecked(mid) } <= target;
         base = if cmp { mid } else { base };
         len -= half;
     }
 
-    if slice[base] <= target {
+    // SAFETY: Loop invariant guarantees `base < slice.len()` (since `slice.len() > 0`).
+    if unsafe { *slice.get_unchecked(base) } <= target {
         Some(base)
     } else {
         None
@@ -61,19 +64,23 @@ where
         let mid = base + half;
 
         #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
-        if half >= 8 {
-            let next_quarter = base + (half >> 1);
+        {
+            let quarter = half >> 1;
+            // SAFETY: Hardware prefetch is purely advisory and ignores out-of-bounds hints.
             unsafe {
-                crate::reader::prefetch_read_l1(slice.as_ptr().add(next_quarter));
+                crate::reader::prefetch_read_l1(slice.as_ptr().add(base + quarter));
+                crate::reader::prefetch_read_l1(slice.as_ptr().add(mid + quarter));
             }
         }
 
-        let cmp = key_fn(&slice[mid]) <= target;
+        // SAFETY: Loop invariant guarantees `mid < slice.len()`.
+        let cmp = key_fn(unsafe { slice.get_unchecked(mid) }) <= target;
         base = if cmp { mid } else { base };
         len -= half;
     }
 
-    if key_fn(&slice[base]) <= target {
+    // SAFETY: Loop invariant guarantees `base < slice.len()`.
+    if key_fn(unsafe { slice.get_unchecked(base) }) <= target {
         Some(base)
     } else {
         None
@@ -97,19 +104,23 @@ where
         let mid = base + half;
 
         #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
-        if half >= 8 {
-            let next_quarter = base + (half >> 1);
+        {
+            let quarter = half >> 1;
+            // SAFETY: Hardware prefetch is purely advisory and ignores out-of-bounds hints.
             unsafe {
-                crate::reader::prefetch_read_l1(slice.as_ptr().add(next_quarter));
+                crate::reader::prefetch_read_l1(slice.as_ptr().add(base + quarter));
+                crate::reader::prefetch_read_l1(slice.as_ptr().add(mid + quarter));
             }
         }
 
-        let cmp = key_fn(&slice[mid]) <= target;
+        // SAFETY: Loop invariant guarantees `mid < slice.len()`.
+        let cmp = key_fn(unsafe { slice.get_unchecked(mid) }) <= target;
         base = if cmp { mid } else { base };
         len -= half;
     }
 
-    if key_fn(&slice[base]) <= target {
+    // SAFETY: Loop invariant guarantees `base < slice.len()`.
+    if key_fn(unsafe { slice.get_unchecked(base) }) <= target {
         Some(base)
     } else {
         None
@@ -137,19 +148,23 @@ where
         let mid = base + half;
 
         #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
-        if half >= 8 {
-            let next_quarter = base + (half >> 1);
+        {
+            let quarter = half >> 1;
+            // SAFETY: Hardware prefetch is purely advisory and ignores out-of-bounds hints.
             unsafe {
-                crate::reader::prefetch_read_l1(slice.as_ptr().add(next_quarter));
+                crate::reader::prefetch_read_l1(slice.as_ptr().add(base + quarter));
+                crate::reader::prefetch_read_l1(slice.as_ptr().add(mid + quarter));
             }
         }
 
-        let cmp = key_fn(&slice[mid]) <= target;
+        // SAFETY: Loop invariant guarantees `mid < slice.len()`.
+        let cmp = key_fn(unsafe { slice.get_unchecked(mid) }) <= target;
         base = if cmp { mid } else { base };
         len -= half;
     }
 
-    if key_fn(&slice[base]) <= target {
+    // SAFETY: Loop invariant guarantees `base < slice.len()`.
+    if key_fn(unsafe { slice.get_unchecked(base) }) <= target {
         Some(base)
     } else {
         None

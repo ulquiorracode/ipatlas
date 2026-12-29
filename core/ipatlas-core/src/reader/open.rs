@@ -454,6 +454,14 @@ impl ReaderInitializer {
                 // SAFETY: mmap is valid and mapped, advises kernel for binary search access pattern.
                 unsafe {
                     libc::madvise(m.as_ptr() as *mut libc::c_void, m.len(), libc::MADV_RANDOM);
+                    #[cfg(target_os = "linux")]
+                    if m.len() >= 2 * 1024 * 1024 {
+                        libc::madvise(
+                            m.as_ptr() as *mut libc::c_void,
+                            m.len(),
+                            libc::MADV_HUGEPAGE,
+                        );
+                    }
                 }
             }
         }
