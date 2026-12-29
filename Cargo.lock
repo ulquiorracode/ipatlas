@@ -1101,7 +1101,7 @@ dependencies = [
 
 [[package]]
 name = "ipatlas-adapter-actix"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "actix-web",
  "futures-util",
@@ -1127,7 +1127,7 @@ dependencies = [
 
 [[package]]
 name = "ipatlas-adapter-maxminddb-compat"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "ipatlas-core",
  "serde",
@@ -1166,7 +1166,7 @@ dependencies = [
 
 [[package]]
 name = "ipatlas-core"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "anyhow",
  "arc-swap",
@@ -1743,7 +1743,8 @@ dependencies = [
 
 [[package]]
 name = "silicon-kit"
-version = "0.1.0"
+version = "0.1.1"
+source = "git+https://github.com/ulquiorracode/silicon-kit-rs.git?branch=dev#7fc65640dec4494f933c9a596da924985e4e4c3e"
 
 [[package]]
 name = "simd-adler32"
