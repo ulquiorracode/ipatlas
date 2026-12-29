@@ -42,3 +42,7 @@ compiler = ["dep:rayon", "dep:anyhow", "embedded-zstd"]
 [[bench]]
 name = "lookup_bench"
 harness = false
+
+[[bench]]
+name = "batch_mlp_ab"
+harness = false

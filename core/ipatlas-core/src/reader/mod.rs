@@ -1,4 +1,4 @@
-pub(crate) mod branchless;
+pub mod branchless;
 pub mod buffer;
 pub(crate) mod dispatch;
 pub mod error;
