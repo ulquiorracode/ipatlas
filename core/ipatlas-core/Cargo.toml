@@ -1,6 +1,6 @@
 [package]
 name = "ipatlas-core"
-version = "0.15.0"
+version = "0.16.0"
 edition = "2021"
 rust-version = "1.74"
 authors = ["ulquiorracode"]
@@ -24,7 +24,7 @@ rayon = { version = "1.10", optional = true }
 anyhow = { version = "1.0", optional = true }
 zstd = { version = "0.14.0", optional = true }
 arc-swap = { version = "1.7", optional = true }
-pulp = "0.22.3"
+silicon-kit = { workspace = true }
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
@@ -41,4 +41,8 @@ compiler = ["dep:rayon", "dep:anyhow", "embedded-zstd"]
 
 [[bench]]
 name = "lookup_bench"
+harness = false
+
+[[bench]]
+name = "batch_mlp_ab"
 harness = false

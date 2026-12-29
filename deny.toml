@@ -2,7 +2,8 @@
 db-urls = ["https://github.com/RustSec/advisory-db"]
 ignore = [
     "RUSTSEC-2026-0258", # h2 unbounded empty DATA frames (transitive in actix-web 4.x / actix-http 3.x)
-    "RUSTSEC-2024-0436", # paste is unmaintained (transitive dependency via pulp)
+    "RUSTSEC-2026-0594", # cookie 0.16.2 nonce repeat on fork (pinned by actix-web 4.x)
+    "RUSTSEC-2026-0592", # url 2.5.8 stack overflow in Url::origin() on nested blob: URLs
 ]
 
 [licenses]

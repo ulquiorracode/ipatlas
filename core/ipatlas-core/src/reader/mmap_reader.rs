@@ -820,30 +820,27 @@ impl IpAtlasReader {
             "Input IP slice and output results slice must have identical lengths"
         );
 
-        let arch = pulp::Arch::new();
-        arch.dispatch(|| {
-            let chunks = ips.chunks_exact(8);
-            let rem_ips = chunks.remainder();
-            let mut out_idx = 0;
+        let chunks = ips.chunks_exact(8);
+        let rem_ips = chunks.remainder();
+        let mut out_idx = 0;
 
-            for chunk in chunks {
-                // Issue software prefetch hints for next potential batch elements ahead in memory
-                if out_idx + 8 < ips.len() {
-                    let next_ptr = unsafe { ips.as_ptr().add(out_idx + 8) };
-                    crate::reader::prefetch_read_l1(next_ptr);
-                }
-
-                for &ip in chunk {
-                    results[out_idx] = self.lookup_flags_u32(ip);
-                    out_idx += 1;
-                }
+        for chunk in chunks {
+            // Issue software prefetch hints for next potential batch elements ahead in memory
+            if out_idx + 8 < ips.len() {
+                let next_ptr = unsafe { ips.as_ptr().add(out_idx + 8) };
+                silicon_kit::streaming::prefetch_read_l1(next_ptr);
             }
 
-            for &ip in rem_ips {
+            for &ip in chunk {
                 results[out_idx] = self.lookup_flags_u32(ip);
                 out_idx += 1;
             }
-        });
+        }
+
+        for &ip in rem_ips {
+            results[out_idx] = self.lookup_flags_u32(ip);
+            out_idx += 1;
+        }
     }
 
     /// High-throughput batch lookup for IPv4 flags without software prefetch hints (A/B baseline).
@@ -859,24 +856,21 @@ impl IpAtlasReader {
             "Input IP slice and output results slice must have identical lengths"
         );
 
-        let arch = pulp::Arch::new();
-        arch.dispatch(|| {
-            let chunks = ips.chunks_exact(8);
-            let rem_ips = chunks.remainder();
-            let mut out_idx = 0;
+        let chunks = ips.chunks_exact(8);
+        let rem_ips = chunks.remainder();
+        let mut out_idx = 0;
 
-            for chunk in chunks {
-                for &ip in chunk {
-                    results[out_idx] = self.lookup_flags_u32(ip);
-                    out_idx += 1;
-                }
-            }
-
-            for &ip in rem_ips {
+        for chunk in chunks {
+            for &ip in chunk {
                 results[out_idx] = self.lookup_flags_u32(ip);
                 out_idx += 1;
             }
-        });
+        }
+
+        for &ip in rem_ips {
+            results[out_idx] = self.lookup_flags_u32(ip);
+            out_idx += 1;
+        }
     }
 
     /// High-throughput batch lookup for IPv4 records writing directly into pre-allocated destination slice.

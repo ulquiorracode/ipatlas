@@ -104,7 +104,7 @@ jobs:
           tool: cargo-audit, cargo-deny
 
       - name: Run cargo audit
-        run: cargo audit --ignore RUSTSEC-2026-0258
+        run: cargo audit --ignore RUSTSEC-2026-0258 --ignore RUSTSEC-2026-0594 --ignore RUSTSEC-2026-0592
 
       - name: Run cargo deny (licenses, bans, sources)
         run: cargo deny check

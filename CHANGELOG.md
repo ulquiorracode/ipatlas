@@ -6,6 +6,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.16.0] - 2026-12-29
+
+### Performance
+
+- **`ipatlas-core` (`reader/branchless.rs`)**: replaced bounds-checked indexing with `get_unchecked` backed by explicit `// SAFETY:` loop invariants and added dual-child prefetch hints during branchless binary search.
+- **`ipatlas-core` (`reader/branchless.rs`)**: added `branchless_search_u32_batch4` and `branchless_search_u32_batch8` for lockstep Memory-Level Parallelism (MLP) across independent queries.
+  - Criterion A/B (`2M` sorted `u32`, `8 MiB`, `8192` LCG queries, parity verified): `serial_1x` `828.6 µs` (`9.89 Melem/s`) → `batch4` `772.8 µs` (`10.60 Melem/s`, **1.07×**) → `batch8` `642.2 µs` (`12.76 Melem/s`, **1.29×**).
+- **`ipatlas-core` (`reader/open.rs`)**: enabled Linux `libc::madvise(..., MADV_HUGEPAGE)` transparent huge page hint for memory-mapped containers `>= 2 MiB` to reduce TLB pressure.
+
+### Fixed
+
+- **CI portability**: replaced local path dependency for `silicon-kit` with git dependency (`branch = "dev"`) and resolved formatting across workspace.
+
 ## [0.15.0] - 2026-10-11
 
 ### Refactored
