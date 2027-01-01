@@ -208,7 +208,7 @@ dependencies = [
 [[package]]
 name = "align-kit"
 version = "0.1.0"
-source = "git+https://github.com/ulquiorracode/align-kit-rs.git?branch=dev#62f08e5f28f9af7457225d38b30c2151ba3daf22"
+source = "git+https://github.com/ulquiorracode/align-kit-rs.git?tag=v0.1.0#62f08e5f28f9af7457225d38b30c2151ba3daf22"
 
 [[package]]
 name = "alloc-no-stdlib"
@@ -790,10 +790,11 @@ dependencies = [
 
 [[package]]
 name = "fuse-kit"
-version = "0.1.0"
-source = "git+https://github.com/ulquiorracode/fuse-kit-rs.git?branch=dev#e93f76810ce1f6ec7ad62ca35928eeec8f7c7295"
+version = "0.2.0"
+source = "git+https://github.com/ulquiorracode/fuse-kit-rs.git?tag=v0.2.0#def9f623788a1ea526a3838dae4e9e1cbb242397"
 dependencies = [
  "align-kit",
+ "silicon-kit",
 ]
 
 [[package]]
@@ -1773,8 +1774,8 @@ dependencies = [
 
 [[package]]
 name = "silicon-kit"
-version = "0.1.1"
-source = "git+https://github.com/ulquiorracode/silicon-kit-rs.git?branch=dev#7fc65640dec4494f933c9a596da924985e4e4c3e"
+version = "0.4.0"
+source = "git+https://github.com/ulquiorracode/silicon-kit-rs.git?tag=v0.4.0#c7fd361717331a8d90cbf23c352c33708b856819"
 
 [[package]]
 name = "simd-adler32"
