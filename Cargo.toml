@@ -21,9 +21,10 @@ repository = "https://github.com/ulquiorracode/ipatlas"
 [workspace.dependencies]
 ipatlas-core = { path = "core/ipatlas-core", version = "0.17.0" }
 
-fuse-kit = { git = "https://github.com/ulquiorracode/fuse-kit-rs.git", branch = "dev", default-features = false, features = ["alloc"] }
+fuse-kit = { git = "https://github.com/ulquiorracode/fuse-kit-rs.git", tag = "v0.2.0", default-features = false, features = ["alloc"] }
 
-silicon-kit = { git = "https://github.com/ulquiorracode/silicon-kit-rs.git", branch = "dev", default-features = false, features = ["streaming", "crc32"] }
+silicon-kit = { git = "https://github.com/ulquiorracode/silicon-kit-rs.git", tag = "v0.4.0", default-features = false, features = ["streaming", "crc32"] }
+# Keep odd-int/narrow-ptr on dev (locked 0.1.0) until odd-int v0.2.1 restores zerocopy::FromBytes for byte-exact widths (U24/I24).
 odd-int = { git = "https://github.com/ulquiorracode/odd-int-rs.git", branch = "dev", default-features = false, features = ["zerocopy"] }
 narrow-ptr = { git = "https://github.com/ulquiorracode/narrow-ptr-rs.git", branch = "dev", default-features = false, features = ["odd-int"] }
 
