@@ -1,6 +1,7 @@
 pub mod models;
 pub mod pipeline;
 pub mod reader;
+pub mod threat_filter;
 
 #[cfg(feature = "compiler")]
 pub mod compiler;
@@ -25,6 +26,7 @@ pub use pipeline::{
 #[cfg(feature = "hot-reload")]
 pub use reader::HotReloadDatabase;
 pub use reader::{HeaderVariant, IpAtlasReader, ReaderError};
+pub use threat_filter::{canonical_ip_key, SparseThreatPreFilter, SparseThreatPreFilterView};
 
 #[cfg(feature = "compiler")]
 pub use compiler::{

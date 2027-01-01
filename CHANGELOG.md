@@ -6,6 +6,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.17.0] - 2026-12-31
+
+### Added
+
+- **`fuse-kit` Sparse Threat Pre-Filter (`ipatlas-core::threat_filter`)**: added `SparseThreatPreFilter` and zero-copy `SparseThreatPreFilterView` backed by `fuse_kit::BinaryFuse16` with canonical IPv4/IPv6 domain-separated keys (`canonical_ip_key`), 0% false negatives, and ~0.0015% false positives at `~2.38 B/IP`.
+  - Criterion A/B (`threat_prefilter_ab.rs`, 50,000 hostile `/32` IPs, 16,384 ingress packets, 95% clean / 5% hostile):
+    - Footprint: **`118,848 B`** (`2.38 B/IP`).
+    - Throughput: direct `HashSet` `209.72 µs` (`78.1 Melem/s`) → `SparseThreatPreFilter + confirm` **`94.53 µs`** (`173.3 Melem/s`, **2.22× faster**).
+- Bumped workspace and `ipatlas-core` version from `0.16.0` to `0.17.0`.
+
 ## [0.16.0] - 2026-12-29
 
 ### Performance
