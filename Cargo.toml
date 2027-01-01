@@ -11,7 +11,7 @@ members = [
 resolver = "2"
 
 [workspace.package]
-version = "0.16.0"
+version = "0.17.0"
 edition = "2021"
 rust-version = "1.74"
 authors = ["ulquiorracode"]
@@ -19,7 +19,9 @@ license = "MIT"
 repository = "https://github.com/ulquiorracode/ipatlas"
 
 [workspace.dependencies]
-ipatlas-core = { path = "core/ipatlas-core", version = "0.16.0" }
+ipatlas-core = { path = "core/ipatlas-core", version = "0.17.0" }
+
+fuse-kit = { git = "https://github.com/ulquiorracode/fuse-kit-rs.git", branch = "dev", default-features = false, features = ["alloc"] }
 
 silicon-kit = { git = "https://github.com/ulquiorracode/silicon-kit-rs.git", branch = "dev", default-features = false, features = ["streaming", "crc32"] }
 odd-int = { git = "https://github.com/ulquiorracode/odd-int-rs.git", branch = "dev", default-features = false, features = ["zerocopy"] }
